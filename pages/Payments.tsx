@@ -129,6 +129,15 @@ const Payments: React.FC = () => {
     }
   };
 
+  const getPaymentMethodIcon = (method: string) => {
+    if (method.includes("Visa")) {
+      return "/assets/visa logo.png";
+    } else if (method.includes("Mastercard")) {
+      return "/assets/master.png";
+    }
+    return null;
+  };
+
   const filteredTransactions = transactions.filter(
     (t) =>
       t.paymentFrom.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -139,13 +148,29 @@ const Payments: React.FC = () => {
   return (
     <div style={{ padding: "32px" }}>
       {/* Header */}
-      <div style={{ marginBottom: "32px" }}>
+      <div
+        style={{
+          marginBottom: "32px",
+          display: "flex",
+          alignItems: "center",
+          gap: "16px",
+        }}
+      >
+        <img
+          src="/assets/payment.png"
+          alt="Payment Icon"
+          style={{
+            width: "40px",
+            height: "40px",
+            objectFit: "contain",
+          }}
+        />
         <h1
           style={{
             fontSize: "32px",
             fontWeight: "700",
             color: "#111827",
-            margin: "0 0 8px 0",
+            margin: "0",
           }}
         >
           Transaction History Samples
@@ -164,21 +189,20 @@ const Payments: React.FC = () => {
           gap: "16px",
         }}
       >
-        <div
+        <img
+          src="/assets/payment.png"
+          alt="Payment"
           style={{
             width: "60px",
             height: "60px",
+            backgroundColor: "rgba(99, 102, 241, 0.1)",
             borderRadius: "12px",
-            backgroundColor: "#A78BFA",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            color: "white",
-            fontSize: "28px",
+            padding: "8px",
+            boxSizing: "border-box",
+            objectFit: "contain",
+            flexShrink: 0,
           }}
-        >
-          💰
-        </div>
+        />
         <div>
           <p
             style={{
@@ -528,7 +552,25 @@ const Payments: React.FC = () => {
                       color: "#6B7280",
                     }}
                   >
-                    {transaction.paymentMethod}
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "8px",
+                      }}
+                    >
+                      {getPaymentMethodIcon(transaction.paymentMethod) && (
+                        <img
+                          src={getPaymentMethodIcon(transaction.paymentMethod)!}
+                          alt={transaction.paymentMethod}
+                          style={{
+                            height: "20px",
+                            objectFit: "contain",
+                          }}
+                        />
+                      )}
+                      <span>{transaction.paymentMethod}</span>
+                    </div>
                   </td>
                   <td
                     style={{

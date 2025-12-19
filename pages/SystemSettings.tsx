@@ -242,16 +242,34 @@ const SystemSettings: React.FC = () => {
     <div style={{ padding: "32px" }}>
       {/* Header */}
       <div style={{ marginBottom: "32px" }}>
-        <h1
+        <div
           style={{
-            fontSize: "28px",
-            fontWeight: "700",
-            color: "#111827",
-            margin: "0 0 8px 0",
+            display: "flex",
+            alignItems: "center",
+            gap: "16px",
+            marginBottom: "16px",
           }}
         >
-          System Settings
-        </h1>
+          <img
+            src="/assets/settings.png"
+            alt="Settings Icon"
+            style={{
+              width: "40px",
+              height: "40px",
+              objectFit: "contain",
+            }}
+          />
+          <h1
+            style={{
+              fontSize: "28px",
+              fontWeight: "700",
+              color: "#111827",
+              margin: "0",
+            }}
+          >
+            System Settings
+          </h1>
+        </div>
         <p
           style={{
             fontSize: "14px",

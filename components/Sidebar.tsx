@@ -130,51 +130,35 @@ const SidebarContent: React.FC<SidebarContentProps> = ({
           flexShrink: 0,
         }}
       >
-        {logoSrc && logoSrc !== "/assets/logo.png" ? (
-          <img
-            src={logoSrc}
-            alt="SPEEDLINK Logo"
-            style={{
-              height: "48px",
-              width: "auto",
-              objectFit: "contain",
-            }}
-            onError={(e) => {
-              // Fallback to text logo if image fails to load
-              (e.currentTarget.style.display as any) = "none";
-            }}
-          />
-        ) : (
-          <img
-            src="/assets/logo.png"
-            alt="SPEEDLINK Logo"
-            style={{
-              height: "48px",
-              width: "auto",
-              objectFit: "contain",
-            }}
-            onError={(e) => {
-              // Fallback to placeholder text if no logo available
-              (e.currentTarget.style.display as any) = "none";
-              const fallback = document.createElement("div");
-              fallback.style.position = "relative";
-              fallback.style.width = "40px";
-              fallback.style.height = "40px";
-              fallback.style.borderRadius = "8px";
-              fallback.style.background =
-                "linear-gradient(135deg, #667eea 0%, #764ba2 100%)";
-              fallback.style.display = "flex";
-              fallback.style.alignItems = "center";
-              fallback.style.justifyContent = "center";
-              fallback.style.color = "white";
-              fallback.style.fontSize = "20px";
-              fallback.style.fontWeight = "bold";
-              fallback.style.flexShrink = "0";
-              fallback.textContent = "S";
-              e.currentTarget.parentElement?.appendChild(fallback);
-            }}
-          />
-        )}
+        <img
+          src="/assets/speedlink.png"
+          alt="SPEEDLINK Logo"
+          style={{
+            height: "48px",
+            width: "auto",
+            objectFit: "contain",
+          }}
+          onError={(e) => {
+            // Fallback to placeholder text if image fails to load
+            (e.currentTarget.style.display as any) = "none";
+            const fallback = document.createElement("div");
+            fallback.style.position = "relative";
+            fallback.style.width = "40px";
+            fallback.style.height = "40px";
+            fallback.style.borderRadius = "8px";
+            fallback.style.background =
+              "linear-gradient(135deg, #667eea 0%, #764ba2 100%)";
+            fallback.style.display = "flex";
+            fallback.style.alignItems = "center";
+            fallback.style.justifyContent = "center";
+            fallback.style.color = "white";
+            fallback.style.fontSize = "20px";
+            fallback.style.fontWeight = "bold";
+            fallback.style.flexShrink = "0";
+            fallback.textContent = "S";
+            e.currentTarget.parentElement?.appendChild(fallback);
+          }}
+        />
         <div style={{ minWidth: 0 }}>
           <h1
             style={{

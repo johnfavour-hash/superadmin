@@ -24,6 +24,36 @@ const University: React.FC = () => {
 
   return (
     <div style={{ padding: isMobile ? "16px" : "32px", minHeight: "100%" }}>
+      {/* Header with Icon */}
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: "16px",
+          marginBottom: "24px",
+        }}
+      >
+        <img
+          src="/assets/university.png"
+          alt="University Icon"
+          style={{
+            width: "40px",
+            height: "40px",
+            objectFit: "contain",
+          }}
+        />
+        <h1
+          style={{
+            fontSize: "32px",
+            fontWeight: "700",
+            color: "#111827",
+            margin: "0",
+          }}
+        >
+          Universities
+        </h1>
+      </div>
+
       {/* Action Bar */}
       <div
         style={{

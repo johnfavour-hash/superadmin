@@ -121,7 +121,15 @@ const Dashboard: React.FC = () => {
             title="Total Number of Universities"
             value={50}
             icon={
-              <div style={{ fontSize: isMobile ? "24px" : "28px" }}>🏫</div>
+              <img
+                src="/assets/university.png"
+                alt="University"
+                style={{
+                  width: isMobile ? "24px" : "28px",
+                  height: isMobile ? "24px" : "28px",
+                  objectFit: "contain",
+                }}
+              />
             }
             bgColor="#fed7aa"
             iconColor="#ea580c"
@@ -130,7 +138,17 @@ const Dashboard: React.FC = () => {
           <StatCard
             title="Active Subscriptions"
             value={38}
-            icon={<CheckCircleIcon w={isMobile ? 6 : 7} h={isMobile ? 6 : 7} />}
+            icon={
+              <img
+                src="/assets/payment.png"
+                alt="Subscriptions"
+                style={{
+                  width: isMobile ? "24px" : "28px",
+                  height: isMobile ? "24px" : "28px",
+                  objectFit: "contain",
+                }}
+              />
+            }
             bgColor="#dcfce7"
             iconColor="#16a34a"
             isMobile={isMobile}
@@ -138,7 +156,17 @@ const Dashboard: React.FC = () => {
           <StatCard
             title="Inactive Subscriptions"
             value={12}
-            icon={<CloseIcon w={isMobile ? 6 : 7} h={isMobile ? 6 : 7} />}
+            icon={
+              <img
+                src="/assets/bank.png"
+                alt="Inactive"
+                style={{
+                  width: isMobile ? "24px" : "28px",
+                  height: isMobile ? "24px" : "28px",
+                  objectFit: "contain",
+                }}
+              />
+            }
             bgColor="#fee2e2"
             iconColor="#dc2626"
             isMobile={isMobile}
